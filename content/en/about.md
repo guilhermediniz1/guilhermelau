@@ -7,7 +7,7 @@ description: "about me, where i work and how to get in touch"
 
 i'm guilherme lau, a fullstack developer from bom jesus do itabapoana, rj, brazil. i work with web, java, vue, ai and agents.
 
-i currently work at redfox pay and run my own company, dl soluções de software.
+i currently work at [redfox pay](https://www.redfoxpay.com.br/) and run my own company, dl soluções de software.
 
 <!-- TODO: education, interests, background. -->
 

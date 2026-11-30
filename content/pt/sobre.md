@@ -7,7 +7,7 @@ description: "sobre mim, onde trabalho e como entrar em contato"
 
 sou guilherme lau, desenvolvedor fullstack de bom jesus do itabapoana, rj. trabalho com web, java, vue, ia e agentes.
 
-hoje trabalho na redfox pay e tenho minha própria empresa, a dl soluções de software.
+hoje trabalho na [redfox pay](https://www.redfoxpay.com.br/) e tenho minha própria empresa, a dl soluções de software.
 
 <!-- TODO: formação, interesses, trajetória. -->
 

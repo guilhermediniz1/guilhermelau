@@ -8,7 +8,7 @@ const { data: posts } = await useAsyncData(`recent-posts-${lang}`, () =>
 <template>
   <div class="max-w-[65ch]">
     <h2 class="text-base font-medium">{{ site.name.toLowerCase() }} — {{ L.role }}</h2>
-    <p class="text-base mt-2">{{ L.intro }}</p>
+    <p class="text-base mt-2">{{ L.intro }}<a :href="site.employer.url" target="_blank" rel="noopener">{{ site.employer.name.toLowerCase() }}</a>{{ L.introEnd }}</p>
     <p class="text-base mt-2">{{ L.intro2 }}</p>
 
     <h2 id="services" class="font-medium text-base mt-8 mb-2">{{ L.t.services }}</h2>

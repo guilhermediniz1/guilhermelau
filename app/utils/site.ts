@@ -13,7 +13,7 @@ export const site = {
   locality: 'Bom Jesus do Itabapoana',
   region: 'RJ',
   country: 'BR',
-  employer: { name: 'RedFox Pay' },
+  employer: { name: 'RedFox Pay', url: 'https://www.redfoxpay.com.br/' },
   company: { name: 'DL Soluções de Software' },
   knowsAbout: ['web development', 'java', 'vue', 'artificial intelligence', 'ai agents', 'software engineering', 'process automation'],
 }
@@ -24,7 +24,9 @@ export const i18n = {
     hreflang: 'en',
     role: 'fullstack developer',
     tagline: 'fullstack developer — web, java, vue, ai and agents',
-    intro: 'i\'m guilherme lau, a fullstack developer from bom jesus do itabapoana, rj, brazil. i work at redfox pay and run my own company, dl soluções de software.',
+    // a home mostra: intro + link da empresa + introEnd
+    intro: 'i\'m guilherme lau, a fullstack developer. i work at ',
+    introEnd: ' and run my own company, dl soluções de software.',
     intro2: 'here i keep notes on technology, web development, books and ideas worth writing down.',
     services: [
       { name: 'web development', description: 'websites and web applications built end to end, from the backend in java to the frontend in vue.' },
@@ -44,7 +46,8 @@ export const i18n = {
     hreflang: 'pt-BR',
     role: 'desenvolvedor fullstack',
     tagline: 'desenvolvedor fullstack — web, java, vue, ia e agentes',
-    intro: 'sou guilherme lau, desenvolvedor fullstack de bom jesus do itabapoana, rj. trabalho na redfox pay e tenho minha própria empresa, a dl soluções de software.',
+    intro: 'sou guilherme lau, desenvolvedor fullstack. trabalho na ',
+    introEnd: ' e tenho minha própria empresa, a dl soluções de software.',
     intro2: 'aqui guardo notas sobre tecnologia, desenvolvimento web, livros e ideias que valem a pena registrar.',
     services: [
       { name: 'desenvolvimento web', description: 'sites e aplicações web feitos de ponta a ponta, do backend em java ao frontend em vue.' },
@@ -98,7 +101,7 @@ export function personJsonLd(lang: Lang) {
         image: site.url + '/media/me.jpg',
         jobTitle: L.role,
         description: L.tagline,
-        worksFor: { '@type': 'Organization', name: site.employer.name },
+        worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.url },
         address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: site.country },
         sameAs: site.sameAs,
         knowsAbout: site.knowsAbout,
