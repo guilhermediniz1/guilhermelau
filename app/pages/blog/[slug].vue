@@ -8,6 +8,8 @@ const { data: post } = await useAsyncData('post-' + route.path, () =>
 if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'post não encontrado', fatal: true })
 }
+
+useSeoMeta({ title: post.value.title, description: post.value.description })
 </script>
 
 <template>

@@ -15,6 +15,7 @@ const photos = [
   'car.png',
 ]
 const route = useRoute()
+useHead({ titleTemplate: t => (t ? `${t} // guilherme lau` : 'guilherme lau') })
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 
 const open = ref<string | null>(null)
