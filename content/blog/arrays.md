@@ -1,141 +1,109 @@
 ---
-title: "Estruturas de Dados - Arrays"
-date: "26 de Julho, 2023"
+title: "estruturas de dados - arrays"
+date: "2023-07-26"
 createdAt: 1690340400
 category:
     - tech
     - data structure
-description: "Començando a série sobre as principais estruturas de dados, hoje falarei sobre os famosos Arrays."
+description: "começando a série sobre as principais estruturas de dados, hoje falarei sobre os famosos arrays."
 media: "/posts-img/estruturas-de-dados-01-g.jpg"
 ---
 
 ::date
-26 de Julho, 2023
+26 de julho, 2023
 ::
 
-# Arrays
+# arrays
 
 ::description
-Començando a série sobre as principais estruturas de dados, hoje falarei sobre os famosos Arrays.
+começando a série sobre as principais estruturas de dados, hoje falarei sobre os famosos arrays.
 ::
 
+## introdução
 
-## Introdução
+se você já se aventurou pelos campos da programação de alguma forma, já
+deve ter visto alguma coisa sobre **arrays**, também conhecidos como
+**vetores unidimensionais**. hoje vamos falar um pouco sobre eles e entender
+os principais fundamentos e conceitos por trás de sua implementação.
 
-Se você já se aventurou pelos campos da programação de alguma forma, já
-deve ter visto alguma coisa sobre <span class="font-bold text-primary">arrays</span>,
-também conhecidos como <span class="font-bold text-primary">vetores unidimensionais</span>.
-Hoje vamos falar um pouco sobre eles e entender os principais fundamentos e conceitos 
-por trás de sua implementação.
-
-Os arrays são a estrutura de dados mais básica que temos e eles também servem como
-base para a implementação de muitas outras estruturas. Mas como é um array? Para
+os arrays são a estrutura de dados mais básica que temos e eles também servem como
+base para a implementação de muitas outras estruturas. mas como é um array? para
 que ele serve?
 
-## Fundamentos
+## fundamentos
 
-Por se tratarem da estrutura de dados mais <span class="text-primary font-bold">simples</span>
-que possuímos, a sua implementação também é bastante simples. A estrutura básica de um
-array consiste em um espaço de memória contígua, alocada especificamente para 
-aquele array. Como exemplo, vamos criar um array de inteiros (int) com 6 posições.
-De forma ilustrativa, teríamos algo semelhante a isso:
+por se tratarem da estrutura de dados mais simples que possuímos, a sua
+implementação também é bastante simples. a estrutura básica de um array consiste
+em um espaço de memória contígua, alocada especificamente para aquele array.
+como exemplo, vamos criar um array de inteiros (int) com 6 posições.
+de forma ilustrativa, teríamos algo semelhante a isso:
 
-![Ilustração representando a lógica de um array](/posts-img/estruturas-de-dados-01-01.png "Ilustração representando a lógica de um array")
+::array-diagram{:values='[null, null, null, null, null, null]' start="0x7f2840"}
+::
 
-Mas qual a lógica por trás disso? Bom, o fato de um array possuir essa estrutura
-"contínua" na memória, é o que nos permite acessar uma posição diretamente pelo seu índice,
-o que é uma baita de uma vantagem. Mas como nem tudo são flores, uma desvantagem do array é
-que ele possui seu tamanho fixo, tendo que ser declarado previamente e talvez você não use 
-todas as posições, mas a memória será usada do mesmo jeito - não vamos entrar no 
-mérito de arrays dinamicamente alocados agora.
+mas qual a lógica por trás disso? o fato de um array ser contíguo na memória
+é o que nos permite acessar uma posição diretamente pelo seu índice, o que é uma
+baita vantagem. em compensação, o array tem tamanho fixo: precisa ser declarado
+previamente e, mesmo que você não use todas as posições, a memória é reservada
+do mesmo jeito. não vamos entrar no mérito de arrays alocados dinamicamente agora.
 
-## Atribuindo ou acessando o valor de uma posição
+## atribuindo ou acessando o valor de uma posição
 
-Como eu mencionei anteriormente, o fato de utilizarmos um array e ele ser alocado de forma
-contínua na memória, nos permite acessar suas posições de forma direta e com uma complexidade
-de **`O(1)`**. Mas como isso funciona exatamente?
+como mencionei, por ser alocado de forma contígua na memória, o array nos permite
+acessar suas posições de forma direta, com complexidade `O(1)`. mas como isso
+funciona exatamente?
 
-Vamos tomar como exemplo o array de 6 posições mostrado anteriormente e vamos demonstrar uma
-inserção e uma leitura. Teríamos o seguinte código:
+vamos tomar como exemplo o array de 6 posições mostrado anteriormente e demonstrar
+uma inserção e uma leitura:
 
-```cpp [main.cpp]{4-6,7} meta-info=val
+```cpp [main.cpp]
 #include <iostream>
 
 int main() {
-    int array[6]; // Declaração
+    int array[6]; // declaração
 
-    array[3] = 8; // Inserção
+    array[3] = 8; // inserção
 
-    cout<< array[3] << endl; // Leitura
+    std::cout << array[3] << std::endl; // leitura
 
     return 0;
 }
 ```
 
-<br>
+agora nosso modelo estaria da seguinte forma:
 
-Agora nosso modelo estaria da seguinte forma:
+::array-diagram{:values='[null, null, null, 8, null, null]' start="0x7f2840"}
+::
 
-<br>
+e, consequentemente, o valor exibido na saída seria o `8` que acabamos de inserir.
 
-![Ilustração representando a lógica de um array após inserir o valor 8 na quarta posição](/posts-img/estruturas-de-dados-01-03.png "Ilustração representando a lógica de um array")
+mas como o programa sabe onde é a posição 3? como ele consegue ir direto ao
+ponto? parece mágica, mas é só matemática. antes, alguns conceitos básicos:
 
-<br>
+- estamos lidando com um array de inteiros
+- um inteiro ocupa 4 bytes (isso explica por que a diferença entre os endereços
+  na imagem é sempre 4)
 
-E consequentemente, o valor exibido na saída, seria o <span class="text-primary font-bold">8</span> que acabamos de inserir.
+ao declararmos um array, temos a sua posição inicial na memória, `0x7f2840`, que
+corresponde ao índice 0, e a quantidade de posições que ele terá. a partir dessas
+informações, é possível calcular o deslocamento para qualquer operação:
 
-Mas tem uma coisa que provavelmente você deve ter pensado. Como ele sabe onde é posição 3? Como o
-programa consegue ir "direto ao ponto"? Parece mágica né? Mas é a matemática na sua pura forma. Vamos
-ver como isso funciona na prática.
+```
+deslocamento             = 3 × 4 = 12 (0xc)
+posição inicial          = 0x7f2840 (8333376)
+posição inicial + desloc = 0x7f284c (8333388)
+```
 
-Antes, alguns conceitos básicos:
+somando a posição inicial ao deslocamento, chegamos ao endereço exato que
+precisamos acessar:
 
-- Estamos lidando com um array de inteiros
-- Um número inteiro tem o tamanho de 4 bytes (isso explica porque a diferença entre os endereços na imagem
-  é sempre 4)
+::array-diagram{:values='[null, null, null, 8, null, null]' start="0x7f2840" :highlight="3"}
+::
 
-Ao declararmos um array no nosso programa, nós temos a sua posição inicial na
-memória: <span class="text-primary font-bold">0x7f2840</span> - _o que corresponde à sua posição 0_ - e a quantidade de
-posições que nosso array terá. 
+é por isso que acessar uma posição pelo seu índice tem custo `O(1)`.
 
-A partir dessas informações, é possível realizar os cálculos de deslocamento
-para qualquer operação com o array. O processo realizado por baixo dos panos
-nesse cenário que mostramos seria:
+## conclusão
 
-<br>
-
-<span class="text-white font-mono font-bold">Deslocamento = 3 -> 3x4 = <span class="text-primary">12</span></span>
-
-<span class="text-white font-mono font-bold">Posição Inicial (Hex.) = <span class="text-primary">0x7f2840</span></span>
-
-<span class="text-white font-mono font-bold">Posição Inicial (Decimal) = <span class="text-primary">8333376</span></span>
-
-> :information_source: Usando a posição inicial somada ao deslocamento calculado, teremos a posição
-> na memória que precisamos acessar.
-
-<br>
-
-<span class="text-white font-mono font-bold">0x7f2840 + c = <span class="text-primary">0x7f2840</span></span>
-                                               
-<span class="text-white font-mono font-bold">8333376 + 12 = <span class="text-primary">8333376</span></span>
-
-<small>*No sistema numérico Hexadecimal a letra 'c' equivale a 12.</small>
-
-<br>
-
-Assim:
-
-<br>
-
-![Ilustração representando a lógica de um array destacando a posição '3'](/posts-img/estruturas-de-dados-01-06.png "Ilustração representando a lógica de um array destacando a posição '3'")
-
-<br>
-
-E <span class="text-primary font-bold">SHAZAM!</span> Assim temos acesso a exata posição do array que precisamos, fazendo com 
-que sempre que utilizamos uma posição pelo seu índice, tenhamos um custo de **`O(1)`**.
-
-## Conclusão
-
-Basicamente, estes são os <span class="text-primary font-bold">pontos chave</span> de um array. Eles podem ser aplicados
-em diferentes cenários no dia a dia da programação. Além de servirem como base
-para algumas das estruturas de dados que vamos falar em breve.
+basicamente, estes são os pontos-chave de um array. eles aparecem em diferentes
+cenários no dia a dia da programação e servem de base para algumas das
+estruturas de dados que vamos ver em breve.

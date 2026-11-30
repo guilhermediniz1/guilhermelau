@@ -1,28 +1,91 @@
+<script setup lang="ts">
+const { data: recent } = await useAsyncData('sidebar-recent', () =>
+  queryCollection('posts').where('draft', '=', false).order('date', 'DESC').limit(3).all()
+)
+const nav = [
+  { to: '/', label: 'início' },
+  { to: '/blog', label: 'blog' },
+  { to: '/sobre', label: 'sobre' },
+]
+const photos = [
+  '20260905_171808.jpg',
+  '20251115_175610.jpg',
+  '20250103_090204.jpg',
+  '20241205_234343.jpg',
+  'car.png',
+]
+const route = useRoute()
+const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
+
+const open = ref<string | null>(null)
+const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = null }
+onMounted(() => window.addEventListener('keydown', onKey))
+onUnmounted(() => window.removeEventListener('keydown', onKey))
+</script>
+
 <template>
-  <div class="min-h-screen bg-paper flex flex-col">
-    <header class="max-w-3xl mx-auto w-full px-6 py-8 flex items-center justify-between">
-      <NuxtLink to="/" class="font-condensed font-semibold text-lg tracking-widest uppercase text-ink">
-        GL
-      </NuxtLink>
-      <nav class="flex gap-6 font-condensed text-sm uppercase tracking-widest">
-        <NuxtLink to="/" active-class="border-b border-ink" class="pb-0.5 hover:text-ink-muted transition-colors"
-          :exact="true">
-          Início
-        </NuxtLink>
-        <NuxtLink to="/blog" active-class="border-b border-ink" class="pb-0.5 hover:text-ink-muted transition-colors">
-          Artigos
-        </NuxtLink>
-      </nav>
-    </header>
+  <div class="max-w-5xl mx-auto my-8 sm:my-16 text-sm">
+    <div class="frame flex flex-col-reverse sm:flex-row">
+      <aside class="sm:w-48 w-full shrink-0 sm:border-r border-t sm:border-t-0 rule">
+        <figure class="hidden sm:block border-b rule">
+          <img src="/media/me.jpg" alt="foto de guilherme lau" class="block w-full aspect-square object-cover border-b rule">
+          <figcaption class="aside px-4 py-3">eu, 2026</figcaption>
+        </figure>
 
-    <main class="max-w-3xl mx-auto w-full px-6 py-16 flex-1">
-      <slot />
-    </main>
+        <div class="px-4 py-3 border-b rule">
+          <p class="font-medium">posts recentes</p>
+          <ul class="flex flex-col">
+            <li v-for="p in recent" :key="p.path" class="flex gap-1 min-w-0">
+              <span>›</span>
+              <NuxtLink :to="p.path" class="lowercase truncate">{{ p.title }}</NuxtLink>
+            </li>
+          </ul>
+        </div>
 
-    <footer class="max-w-3xl mx-auto w-full px-6 py-8 border-t border-ink-faint">
-      <p class="font-mono text-xs text-ink-muted">
-        Guilherme Lau &mdash; {{ new Date().getFullYear() }}
-      </p>
-    </footer>
+        <div class="px-4 py-3 border-b rule">
+          <p class="font-medium">fotos</p>
+          <div class="grid grid-cols-3 gap-1 mt-1">
+            <a v-for="f in photos" :key="f" :href="`/media/${f}`" class="!bg-transparent" @click.prevent="open = f">
+              <img :src="`/media/${f}`" alt="" loading="lazy" class="block w-full aspect-square object-cover">
+            </a>
+          </div>
+        </div>
+
+        <div class="px-4 py-3">
+          <p class="font-medium">arquivo</p>
+          <ul class="flex flex-col">
+            <li><NuxtLink to="/blog">todos</NuxtLink></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="flex-1 min-w-0 flex flex-col">
+        <header class="px-4 py-3 border-b rule">
+          <h1 class="text-xl font-medium">
+            <NuxtLink to="/" class="!text-black !bg-transparent no-underline">guilherme lau</NuxtLink>
+          </h1>
+          <nav class="flex flex-wrap gap-x-2 max-w-[65ch]">
+            <NuxtLink
+              v-for="n in nav" :key="n.to" :to="n.to"
+              class="font-medium" :class="{ active: isActive(n.to) }"
+            >{{ n.label }}</NuxtLink>
+          </nav>
+        </header>
+
+        <main class="flex-1 px-4 py-6">
+          <slot />
+        </main>
+
+        <footer class="aside px-4 py-3 border-t rule">guilhermelau // {{ new Date().getFullYear() }} // inspired by <a href="https://isak.me/" target="_blank" rel="noopener">isak.me</a></footer>
+      </div>
+    </div>
+
+    <div
+      v-if="open"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-12 bg-white/40 backdrop-blur-md cursor-zoom-out"
+      @click="open = null"
+    >
+      <img :src="`/media/${open}`" alt="" class="max-w-full max-h-full object-contain border rule">
+    </div>
   </div>
 </template>

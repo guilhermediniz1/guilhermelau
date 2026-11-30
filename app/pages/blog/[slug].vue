@@ -6,23 +6,16 @@ const { data: post } = await useAsyncData('post-' + route.path, () =>
 )
 
 if (!post.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
+  throw createError({ statusCode: 404, statusMessage: 'post não encontrado', fatal: true })
 }
 </script>
 
 <template>
   <article v-if="post">
-    <header class="mb-12">
-      <p class="font-mono text-xs text-ink-muted mb-3">{{ post.date }}</p>
-      <h1 class="font-black uppercase leading-tight tracking-tight text-ink mb-4"
-          style="font-size: clamp(1.75rem, 4vw, 3rem)">
-        {{ post.title }}
-      </h1>
-      <p class="text-ink-muted leading-relaxed">{{ post.description }}</p>
+    <header class="mb-8 max-w-[65ch]">
+      <h2 class="text-2xl font-medium">{{ post.title }}</h2>
+      <p class="aside mt-1">{{ formatDate(post.date) }}</p>
     </header>
-
-    <hr class="border-ink-faint mb-10" />
-
     <div class="prose">
       <ContentRenderer :value="post" />
     </div>

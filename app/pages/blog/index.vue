@@ -1,37 +1,26 @@
 <script setup lang="ts">
 const { data: posts } = await useAsyncData('all-posts', () =>
-  queryCollection('posts')
-    .where('draft', '=', false)
-    .order('date', 'DESC')
-    .all()
+  queryCollection('posts').where('draft', '=', false).order('date', 'DESC').all()
 )
+const byYear = computed(() => {
+  const groups: Record<string, typeof posts.value> = {}
+  for (const p of posts.value ?? []) (groups[new Date(p.date).getUTCFullYear()] ??= []).push(p)
+  return Object.entries(groups).sort(([a], [b]) => Number(b) - Number(a))
+})
 </script>
 
 <template>
-  <div>
-    <h1 class="font-condensed text-xs uppercase tracking-widest text-ink-muted mb-10">
-      Blog
-    </h1>
-
-    <ul v-if="posts?.length" class="space-y-0">
-      <li v-for="post in posts" :key="post.path">
-        <hr class="border-ink-faint" />
-        <NuxtLink
-          :to="post.path"
-          class="flex items-baseline justify-between py-5 group"
-        >
-          <span class="font-bold uppercase tracking-wide text-ink group-hover:text-ink-muted transition-colors">
-            {{ post.title }}
-          </span>
-          <span class="font-mono text-xs text-ink-muted ml-4 shrink-0">
-            {{ post.date }}
-          </span>
-        </NuxtLink>
-      </li>
-      <li>
-        <hr class="border-ink-faint" />
-      </li>
-    </ul>
-    <p v-else class="text-ink-muted text-sm">Nenhuma nota publicada ainda.</p>
+  <div class="max-w-[65ch]">
+    <h2 class="text-base font-medium mb-4">blog</h2>
+    <section v-for="[year, list] in byYear" :key="year" class="mb-6">
+      <h3 class="font-medium">{{ year }}</h3>
+      <ul class="flex flex-col">
+        <li v-for="post in list" :key="post.path" class="flex gap-3">
+          <span class="aside w-20 shrink-0 pt-0.5">{{ formatDate(post.date) }}</span>
+          <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
+        </li>
+      </ul>
+    </section>
+    <p v-if="!posts?.length" class="aside">nenhum post publicado ainda.</p>
   </div>
 </template>

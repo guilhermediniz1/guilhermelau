@@ -1,45 +1,23 @@
 <script setup lang="ts">
-const { data: recentPosts } = await useAsyncData('recent-posts', () =>
-  queryCollection('posts')
-    .where('draft', '=', false)
-    .order('date', 'DESC')
-    .limit(5)
-    .all()
+const { data: posts } = await useAsyncData('recent-posts', () =>
+  queryCollection('posts').where('draft', '=', false).order('date', 'DESC').limit(5).all()
 )
 </script>
 
 <template>
-  <div>
-    <p class="font-condensed text-xs uppercase tracking-widest text-ink-muted mb-4">
-      Software Developer
-    </p>
-    <h1 class="text-display font-black uppercase leading-none tracking-tight text-ink mb-8">
-      Guilherme Láu
-    </h1>
-    <p class="text-base leading-relaxed text-ink-muted max-w-xl mb-16">
-      Notas sobre desenvolvimento web, tecnologia e o que mais valer a pena registrar.
-    </p>
+  <div class="max-w-[65ch]">
+    <p class="text-base">sou guilherme lau, um desenvolvedor de software</p>
+    <p class="text-base mt-2">aqui guardo notas sobre tecnologia, desenvolvimento web, livros e ideias que valem a pena registrar.</p>
 
-    <hr class="border-ink-faint mb-10" />
-
-    <section>
-      <h2 class="font-condensed text-xs uppercase tracking-widest text-ink-muted mb-6">
-        Notas recentes
-      </h2>
-      <ul v-if="recentPosts?.length" class="space-y-0">
-        <li v-for="post in recentPosts" :key="post.path">
-          <NuxtLink :to="post.path" class="flex items-baseline justify-between py-4 group">
-            <span class="font-bold text-ink group-hover:text-ink-muted transition-colors">
-              {{ post.title }}
-            </span>
-            <span class="font-mono text-xs text-ink-muted ml-4 shrink-0">
-              {{ post.date }}
-            </span>
-          </NuxtLink>
-          <hr class="border-ink-faint" />
-        </li>
-      </ul>
-      <p v-else class="text-ink-muted text-sm">Nenhuma nota ainda.</p>
-    </section>
+    <h2 class="font-medium text-base mt-8 mb-2">últimos posts</h2>
+    <ul v-if="posts?.length" class="flex flex-col gap-3">
+      <li v-for="post in posts" :key="post.path">
+        <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
+        <span class="aside"> — {{ formatDate(post.date) }}</span>
+        <p v-if="post.description" class="aside mt-0.5">{{ post.description }}</p>
+      </li>
+    </ul>
+    <p v-else class="aside">nenhum post ainda.</p>
+    <p class="mt-4"><NuxtLink to="/blog">mais posts →</NuxtLink></p>
   </div>
 </template>
