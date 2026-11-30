@@ -17,8 +17,14 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/'],
+      routes: ['/', '/pt', '/sitemap.xml', '/llms.txt'],
     },
+  },
+
+  // urls antigas (antes do site ter inglês) apontam para a versão nova,
+  // para o google não dividir a relevância entre duas páginas iguais
+  routeRules: {
+    '/sobre': { redirect: { to: '/pt/sobre', statusCode: 301 } },
   },
 
   css: ['~/assets/css/main.css'],

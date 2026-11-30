@@ -1,12 +1,14 @@
 <script setup lang="ts">
-const { data: recent } = await useAsyncData('sidebar-recent', () =>
-  queryCollection('posts').where('draft', '=', false).order('date', 'DESC').limit(3).all()
+const route = useRoute()
+const lang = computed(() => langOf(route.path))
+const L = computed(() => i18n[lang.value])
+const { data: recent } = await useAsyncData(() => `sidebar-recent-${lang.value}`, () =>
+  queryCollection(collections(lang.value).posts).where('draft', '=', false).order('date', 'DESC').limit(3).all()
 )
-const nav = [
-  { to: '/', label: 'início' },
-  { to: '/blog', label: 'blog' },
-  { to: '/sobre', label: 'sobre' },
-]
+const home = computed(() => (lang.value === 'pt' ? '/pt' : '/'))
+const nav = computed(() => lang.value === 'pt'
+  ? [{ to: '/pt', label: L.value.t.home }, { to: '/pt/blog', label: L.value.t.blog }, { to: '/pt/sobre', label: L.value.t.about }]
+  : [{ to: '/', label: L.value.t.home }, { to: '/blog', label: L.value.t.blog }, { to: '/about', label: L.value.t.about }])
 const photos = [
   '20260905_171808.jpg',
   '20251115_175610.jpg',
@@ -14,9 +16,12 @@ const photos = [
   '20241205_234343.jpg',
   'car.png',
 ]
-const route = useRoute()
-useHead({ titleTemplate: t => (t ? `${t} // guilherme lau` : 'guilherme lau') })
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
+const isActive = (to: string) => (to === home.value ? (route.path.replace(/\/$/, '') || '/') === to : route.path.startsWith(to))
+
+// json-ld da pessoa em todas as páginas, com os mesmos textos de site.ts
+useHead(() => ({
+  script: [{ type: 'application/ld+json', key: 'ld-person', innerHTML: JSON.stringify(personJsonLd(lang.value)) }],
+}))
 
 const open = ref<string | null>(null)
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = null }
@@ -29,12 +34,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
     <div class="frame flex flex-col-reverse sm:flex-row">
       <aside class="sm:w-48 w-full shrink-0 sm:border-r border-t sm:border-t-0 rule">
         <figure class="hidden sm:block border-b rule">
-          <img src="/media/me.jpg" alt="foto de guilherme lau" class="block w-full aspect-square object-cover border-b rule">
-          <figcaption class="aside px-4 py-3">eu, 2026</figcaption>
+          <img src="/media/me.jpg" :alt="L.t.photoOf" class="block w-full aspect-square object-cover border-b rule">
+          <figcaption class="aside px-4 py-3">{{ L.t.me }}</figcaption>
         </figure>
 
         <div class="px-4 py-3 border-b rule">
-          <p class="font-medium">posts recentes</p>
+          <p class="font-medium">{{ L.t.recent }}</p>
           <ul class="flex flex-col">
             <li v-for="p in recent" :key="p.path" class="flex gap-1 min-w-0">
               <span>›</span>
@@ -44,7 +49,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
 
         <div class="px-4 py-3 border-b rule">
-          <p class="font-medium">fotos</p>
+          <p class="font-medium">{{ L.t.photos }}</p>
           <div class="grid grid-cols-3 gap-1 mt-1">
             <a v-for="f in photos" :key="f" :href="`/media/${f}`" class="!bg-transparent" @click.prevent="open = f">
               <img :src="`/media/${f}`" alt="" loading="lazy" class="block w-full aspect-square object-cover">
@@ -53,9 +58,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
 
         <div class="px-4 py-3">
-          <p class="font-medium">arquivo</p>
+          <p class="font-medium">{{ L.t.archive }}</p>
           <ul class="flex flex-col">
-            <li><NuxtLink to="/blog">todos</NuxtLink></li>
+            <li><NuxtLink :to="lang === 'pt' ? '/pt/blog' : '/blog'">{{ L.t.all }}</NuxtLink></li>
           </ul>
         </div>
       </aside>
@@ -63,13 +68,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       <div class="flex-1 min-w-0 flex flex-col">
         <header class="px-4 py-3 border-b rule">
           <h1 class="text-xl font-medium">
-            <NuxtLink to="/" class="!text-black !bg-transparent no-underline">guilherme lau</NuxtLink>
+            <NuxtLink :to="home" class="!text-black !bg-transparent no-underline">guilherme lau</NuxtLink>
           </h1>
           <nav class="flex flex-wrap gap-x-2 max-w-[65ch]">
             <NuxtLink
               v-for="n in nav" :key="n.to" :to="n.to"
               class="font-medium" :class="{ active: isActive(n.to) }"
             >{{ n.label }}</NuxtLink>
+            <NuxtLink :to="altPath(route.path)" :hreflang="lang === 'pt' ? 'en' : 'pt-BR'" class="ml-auto">{{ L.t.switchTo }}</NuxtLink>
           </nav>
         </header>
 
@@ -77,7 +83,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
           <slot />
         </main>
 
-        <footer class="aside px-4 py-3 border-t rule">guilhermelau // {{ new Date().getFullYear() }} // inspired by <a href="https://isak.me/" target="_blank" rel="noopener">isak.me</a></footer>
+        <footer class="aside px-4 py-3 border-t rule">guilhermelau // {{ new Date().getFullYear() }} // {{ L.t.inspired }} <a href="https://isak.me/" target="_blank" rel="noopener">isak.me</a></footer>
       </div>
     </div>
 

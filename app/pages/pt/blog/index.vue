@@ -1,0 +1,3 @@
+<template>
+  <PageBlogList />
+</template>
