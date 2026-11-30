@@ -5,7 +5,7 @@
 :root {
   /* paleta: branco (base), preto (texto), amarelo e vermelho dos stories do instagram (destaques) */
   --yellow: #fdcb5c;
-  --red: #ed4956;
+  --red: #d42f3e; /* escurecido do #ed4956 para contraste aa (4.9:1) */
   --rule: #000;
 }
 

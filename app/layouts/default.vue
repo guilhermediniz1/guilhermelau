@@ -10,11 +10,11 @@ const nav = computed(() => lang.value === 'pt'
   ? [{ to: '/pt', label: L.value.t.home }, { to: '/pt/blog', label: L.value.t.blog }, { to: '/pt/sobre', label: L.value.t.about }]
   : [{ to: '/', label: L.value.t.home }, { to: '/blog', label: L.value.t.blog }, { to: '/about', label: L.value.t.about }])
 const photos = [
-  '20260905_171808.jpg',
-  '20251115_175610.jpg',
-  '20250103_090204.jpg',
-  '20241205_234343.jpg',
-  'car.png',
+  '20260905_171808',
+  '20251115_175610',
+  '20250103_090204',
+  '20241205_234343',
+  'car',
 ]
 const isActive = (to: string) => (to === home.value ? (route.path.replace(/\/$/, '') || '/') === to : route.path.startsWith(to))
 
@@ -34,7 +34,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
     <div class="frame flex flex-col-reverse sm:flex-row">
       <aside class="sm:w-48 w-full shrink-0 sm:border-r border-t sm:border-t-0 rule">
         <figure class="hidden sm:block border-b rule">
-          <img src="/media/me.jpg" :alt="L.t.photoOf" class="block w-full aspect-square object-cover border-b rule">
+          <img src="/media/me.webp" :alt="L.t.photoOf" width="400" height="400" class="block w-full aspect-square object-cover border-b rule">
           <figcaption class="aside px-4 py-3">{{ L.t.me }}</figcaption>
         </figure>
 
@@ -51,8 +51,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         <div class="px-4 py-3 border-b rule">
           <p class="font-medium">{{ L.t.photos }}</p>
           <div class="grid grid-cols-3 gap-1 mt-1">
-            <a v-for="f in photos" :key="f" :href="`/media/${f}`" class="!bg-transparent" @click.prevent="open = f">
-              <img :src="`/media/${f}`" alt="" loading="lazy" class="block w-full aspect-square object-cover">
+            <a v-for="(f, i) in photos" :key="f" :href="`/media/${f}.webp`" :aria-label="`${L.t.photos} ${i + 1}`" class="!bg-transparent" @click.prevent="open = f">
+              <img :src="`/media/${f}-thumb.webp`" alt="" width="300" height="300" loading="lazy" decoding="async" class="block w-full aspect-square object-cover">
             </a>
           </div>
         </div>
@@ -83,7 +83,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
           <slot />
         </main>
 
-        <footer class="aside px-4 py-3 border-t rule">guilhermelau // {{ new Date().getFullYear() }} // {{ L.t.inspired }} <a href="https://isak.me/" target="_blank" rel="noopener">isak.me</a></footer>
+        <footer class="aside px-4 py-3 border-t rule">guilhermelau // {{ new Date().getFullYear() }}</footer>
       </div>
     </div>
 
@@ -92,7 +92,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-12 bg-white/40 backdrop-blur-md cursor-zoom-out"
       @click="open = null"
     >
-      <img :src="`/media/${open}`" alt="" class="max-w-full max-h-full object-contain border rule">
+      <img :src="`/media/${open}.webp`" :alt="L.t.photos" class="max-w-full max-h-full object-contain border rule">
     </div>
   </div>
 </template>
