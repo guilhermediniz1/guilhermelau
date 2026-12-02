@@ -22,10 +22,10 @@ export const i18n = {
   en: {
     htmlLang: 'en',
     hreflang: 'en',
-    role: 'fullstack developer',
-    tagline: 'fullstack developer — web, java, vue, ai and agents',
+    role: 'software engineer',
+    tagline: 'software engineer — web, java, vue, ai and agents',
     // a home mostra: intro + link da empresa + introEnd
-    intro: 'i\'m guilherme lau, a fullstack developer. i work at ',
+    intro: 'i\'m guilherme lau, a software engineer. i work at ',
     introEnd: ' and run my own company, dl soluções de software.',
     intro2: 'here i keep notes on technology, web development, books and ideas worth writing down.',
     services: [
@@ -44,9 +44,9 @@ export const i18n = {
   pt: {
     htmlLang: 'pt-BR',
     hreflang: 'pt-BR',
-    role: 'desenvolvedor fullstack',
-    tagline: 'desenvolvedor fullstack — web, java, vue, ia e agentes',
-    intro: 'sou guilherme lau, desenvolvedor fullstack. trabalho na ',
+    role: 'engenheiro de software',
+    tagline: 'engenheiro de software — web, java, vue, ia e agentes',
+    intro: 'sou guilherme lau, engenheiro de software. trabalho na ',
     introEnd: ' e tenho minha própria empresa, a dl soluções de software.',
     intro2: 'aqui guardo notas sobre tecnologia, desenvolvimento web, livros e ideias que valem a pena registrar.',
     services: [
